@@ -1,0 +1,54 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trại Ốc Mỹ Yên</title>
+<meta name="theme-color" content="#0b4a37"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css"></head><body><main>
+<header><div class="hh"><h1><img src="icons/icon-192.png" alt="" width="30" height="30" style="border-radius:8px;vertical-align:middle"> Trại Ốc Mỹ Yên</h1><button id="hz" aria-label="Thu gọn hoặc mở rộng đầu trang">▴</button></div><div id="st" role="status">Đang tải dữ liệu…</div><div id="hs"></div></header>
+<nav id="nav"></nav>
+
+<section id="nhac"><div id="due"></div></section>
+
+<section id="khach">
+<form id="fk" class="g">
+<input type="hidden" name="id">
+<label>Tên khách<input name="n" required></label><label>Số điện thoại<input name="p" type="tel"></label>
+<label>Nhóm<select name="g"></select></label><label>Chu kỳ riêng (ngày, bỏ trống = theo nhóm)<input name="r" type="number" min="1"></label>
+<label>Tình trạng<select name="tt"><option value="tn">Tiềm năng (mới hỏi)</option><option value="mua">Đã mua</option></select></label><label>Biết qua nhóm<select name="src"></select></label>
+<label>Link Facebook<input name="face" type="url" placeholder="https://facebook.com/…"></label><label>Zalo (số hoặc link)<input name="zl" placeholder="Bỏ trống nếu trùng SĐT"></label>
+<label>Địa chỉ<input name="dc"></label><label>Hình thức mua<select name="kn"><option value="off">Offline (mua tại chỗ)</option><option value="on">Online (giao hàng)</option></select></label>
+<label>Ghi chú<input name="note"></label><button class="p">Lưu khách</button><button class="p" data-go>Lưu và lên đơn</button></form>
+<h2>Danh sách khách</h2><input id="q" placeholder="Tìm tên hoặc số điện thoại" style="width:100%"><div id="ks"></div></section>
+
+<section id="ban">
+<h2>Ghi đơn bán</h2><form id="fb" class="g">
+<label>Tìm khách (tên hoặc SĐT)<input id="sk" type="search" autocomplete="off"></label><label>Khách<select name="k"></select></label>
+<label>Ngày<input name="d" type="date" required></label><label>Hàng<select name="sp"></select></label>
+<label>Số lượng<input name="sl" type="number" step="any" min="0.001" required></label><label>Giá bán / đơn vị (đ)<input name="gb" type="number" min="0" required></label>
+<label>Giá vốn / đơn vị (đ)<input name="gv" type="number" min="0" required></label><label>Phụ thu, tip (đ)<input name="pt" type="number" min="0" value="0"></label>
+<label>Tổng khách trả (đ)<input name="tong" type="number" min="0"></label><label>Hình thức<select name="kenh"><option value="off">Offline</option><option value="on">Online</option></select></label>
+<label>Trạng thái<select name="tt"><option value="moi">Mới</option><option value="dong">Đã đóng gói</option><option value="giao">Đang giao</option><option value="xong">Hoàn tất</option><option value="hoan">Hoàn/trả</option><option value="huy">Hủy</option></select></label>
+<label data-on hidden>Phí ship shop trả (đ)<input name="ship" type="number" min="0" value="0"></label><label data-on hidden>Mã vận đơn<input name="mvd"></label>
+<button class="p">Lưu đơn bán</button></form>
+<h2>Ghi chi phí</h2><form id="fc" class="g">
+<label>Ngày<input name="d" type="date" required></label><label>Loại chi<input name="l" list="lc" required></label>
+<label>Số tiền (đ)<input name="t" type="number" min="0" required></label><label>Ghi chú<input name="note"></label><button class="p">Lưu chi phí</button></form>
+<datalist id="lc"><option>Thức ăn</option><option>Con giống</option><option>Điện nước</option><option>Vận chuyển</option><option>Nhân công</option></datalist>
+<small>Đã tính con giống vào giá vốn thì đừng ghi lại ở chi phí, kẻo trừ hai lần.</small>
+<h2>Đơn online đang theo dõi</h2><div id="od"></div><h2>Ghi gần đây</h2><div id="log"></div></section>
+
+<section id="bc"><nav id="per"></nav><label>Xem tại ngày<input id="at" type="date"></label><div id="rp"></div><h2>Chăm sóc có ra đơn không?</h2><label>Tính đơn mua trong vòng<select id="win"><option value="3">3 ngày sau khi chăm sóc</option><option value="7" selected>7 ngày sau khi chăm sóc</option><option value="14">14 ngày sau khi chăm sóc</option><option value="30">30 ngày sau khi chăm sóc</option></select></label><div id="hq"></div></section>
+
+<section id="nf"><h2>Thêm hoặc sửa nhóm</h2><form id="fg" class="g"><input type="hidden" name="id"><label>Tên nhóm<input name="n" required></label><label>Link nhóm<input name="url" type="url"></label><label>Đăng mỗi (ngày)<input name="r" type="number" min="1" value="3" required></label><button class="p">Lưu nhóm</button></form><h2>Hiệu quả từng nhóm</h2><div id="gl"></div></section>
+<section id="ch">
+<h2>Mẫu tin nhắn và nội dung đăng bài</h2><small>Chữ {ten} sẽ tự thay bằng tên khách. Chọn loại "Đăng nhóm" cho nội dung đăng bài.</small><div id="ts"></div><button id="addt">Thêm mẫu</button> <button class="p" id="savet">Lưu mẫu tin</button>
+<h2>Lịch chăm sóc theo nhóm khách</h2><small>Mốc là số ngày sau lần mua gần nhất, cách nhau bằng dấu phẩy. Hết mốc thì lặp lại theo chu kỳ.</small>
+<div id="gs"></div><button id="addg">Thêm nhóm</button>
+<h2>Sao lưu và khôi phục</h2><button data-bkopen>Sao lưu / Khôi phục</button>
+<h2>Mặt hàng và giá mặc định</h2><div id="ps"></div><button id="addp">Thêm mặt hàng</button>
+<p><button class="p" id="savec">Lưu cấu hình</button></p></section>
+<dialog id="dc"><h2>Ghi lần chăm sóc</h2><form id="fcs" class="g"><label>Kênh<select name="kenh"><option>Gọi điện</option><option>Zalo</option><option>Facebook</option><option>Gặp trực tiếp</option></select></label><label>Kết quả<select name="kq"><option>Có trả lời</option><option>Hẹn mua</option><option>Không phản hồi</option><option>Chưa có nhu cầu</option></select></label><label>Khách nói gì<input name="note"></label><button class="p">Lưu lần chăm sóc</button><button class="p" data-go>Khách mua, lên đơn</button><button type="button" data-close>Đóng</button></form></dialog>
+<dialog id="dbk"><h2>Sao lưu và khôi phục</h2><small>Lưu file về máy để cất, khi cần thì mở lại file để khôi phục.</small><div class="act"><button class="p" data-bksave>💾 Lưu file sao lưu</button></div><label>Mở file sao lưu để khôi phục<input type="file" id="bkf" accept=".json"></label><p id="bn" role="status"></p><div class="act"><button class="p" data-bkrestore hidden>Khôi phục dữ liệu từ file</button></div><button data-close>Đóng</button></dialog>
+<dialog id="dh"><div id="hb"></div><button data-close>Đóng</button></dialog>
+<dialog id="dm"><h2>Tin nhắn gửi khách</h2><select id="ms" aria-label="Chọn mẫu"></select><textarea id="mt" rows="7" aria-label="Nội dung"></textarea><small id="mn"></small><div class="act"><button class="p" id="mc">Copy tin nhắn</button><button id="mx">Đóng</button></div></dialog>
+</main>
+<script src="js/app.js"></script></body></html>
