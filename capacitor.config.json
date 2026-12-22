@@ -1,0 +1,6 @@
+{
+  "appId": "vn.traioc.myyen",
+  "appName": "Trại Ốc Mỹ Yên",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
